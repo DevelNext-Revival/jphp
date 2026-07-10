@@ -15,5 +15,7 @@ include 'jphp-runtime',
         'jphp-scripting',
 
         'jphp-debugger',
+        'jphp-graphic-ext',
+        'jphp-parser-ext',
 
         'sandbox', 'bench'
