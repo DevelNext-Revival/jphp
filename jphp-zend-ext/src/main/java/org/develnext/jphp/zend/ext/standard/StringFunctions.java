@@ -17,7 +17,7 @@ import php.runtime.memory.*;
 import php.runtime.util.PrintF;
 import php.runtime.util.SScanF;
 
-import javax.xml.bind.DatatypeConverter;
+import java.util.Base64;
 import java.io.*;
 import java.net.URI;
 import java.net.URLDecoder;
@@ -2855,12 +2855,12 @@ public class StringFunctions extends FunctionsContainer {
     }
 
     public static String base64_encode(Environment env, Memory value) {
-        return DatatypeConverter.printBase64Binary(value.getBinaryBytes(env.getDefaultCharset()));
+        return Base64.getEncoder().encodeToString(value.getBinaryBytes(env.getDefaultCharset()));
     }
 
     public static Memory base64_decode(String value) {
         try {
-            return new BinaryMemory(DatatypeConverter.parseBase64Binary(value));
+            return new BinaryMemory(Base64.getDecoder().decode(value));
         } catch (IllegalArgumentException e) {
             return Memory.FALSE;
         }
