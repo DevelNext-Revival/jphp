@@ -30,6 +30,17 @@ class Git
     {
     }
 
+    /**
+     * Create a brand new repository at $directory (unlike the constructor, which
+     * requires a .git directory to already exist there).
+     *
+     * @param string $directory
+     * @throws GitAPIException
+     */
+    static function create($directory)
+    {
+    }
+
 
     /**
      * Parse a git revision string and return an object id.

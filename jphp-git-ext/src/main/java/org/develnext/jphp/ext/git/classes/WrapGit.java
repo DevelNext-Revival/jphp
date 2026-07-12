@@ -53,6 +53,17 @@ public class WrapGit extends BaseWrapper<Git> {
         __wrappedObject = Git.open(directory, FS.DETECTED);
     }
 
+    // Git::open(directory) (the constructor above) requires a .git directory to already
+    // exist somewhere up the tree, so there was previously no way to create a brand new
+    // repository through this wrapper at all -- this mirrors real JGit's own static
+    // Git.init().setDirectory(directory).call() factory instead of going through __construct.
+    // Named "create" (not "init") to avoid overloading the existing instance init(bool)
+    // method below with a static method of the same name.
+    @Signature
+    public static void create(File directory) throws GitAPIException {
+        Git.init().setDirectory(directory).call().close();
+    }
+
     @Signature
     public void init() throws IOException {
         init(false);
